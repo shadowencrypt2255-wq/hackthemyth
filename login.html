@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Login | Hack the Myth</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .login-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--premium-shadow);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .login-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--text-white);
+        }
+
+        .login-card h2 span {
+            color: var(--spartan-red);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: var(--text-white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--spartan-red);
+            box-shadow: 0 0 10px rgba(179, 0, 27, 0.3);
+        }
+
+        #loginError {
+            color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--text-white);
+        }
+    </style>
+</head>
+
+<body class="ctf-theme">
+    <div class="ctf-theme-bg"></div>
+    <div id="tsparticles"></div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">IEEE UCET</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="scoreboard.html" class="nav-link">Ranks</a></li>
+                <li><a href="login.html" class="nav-link active">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>HACKER <span>LOGIN</span></h2>
+
+            <div id="loginError"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter hacker ID" required
+                        autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter passcode" required
+                        autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%; margin-top: 15px;">INITIALIZE
+                    CONNECTION</button>
+            </form>
+
+            <a href="index.html" class="back-link">← Return to Base</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js?v=3"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button');
+            const errorDiv = document.getElementById('loginError');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "AUTHENTICATING...";
+            errorDiv.style.display = 'none';
+
+            const payload = {
+                username: document.getElementById('username').value.trim(),
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Store session data in localStorage (poor man's JWT)
+                    localStorage.setItem('currentUser', JSON.stringify(result.user));
+                    window.location.href = 'challenges.html';
+                } else {
+                    errorDiv.innerText = result.error || "Login failed.";
+                    errorDiv.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "INITIALIZE CONNECTION";
+                }
+            } catch (err) {
+                errorDiv.innerText = "Network error. Server might be down.";
+                errorDiv.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerText = "INITIALIZE CONNECTION";
+            }
+        });
+
+    </script>
+</body>
+
+</html>

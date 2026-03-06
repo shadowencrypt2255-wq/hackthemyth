@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hack the Myth CTF</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-body">
+    <!-- Login Dialog -->
+    <div id="admin-login-view" class="admin-panel mythic-border">
+        <h2 style="color: var(--mythic-gold); margin-bottom: 20px;">Admin Login</h2>
+        <form id="admin-login-form">
+            <div class="form-group">
+                <input type="text" id="admin-user" placeholder="Username" value="admin" autocomplete="username"
+                    required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="admin-pass" placeholder="Password" value="admin123"
+                    autocomplete="current-password" required>
+            </div>
+            <button type="submit" id="admin-login-btn" class="btn primary-btn" style="width: 100%;">Login</button>
+        </form>
+        <p id="admin-login-msg" class="message"></p>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="admin-dashboard-view" class="hidden dashboard-layout">
+        <nav class="sidebar">
+            <h2 class="sidebar-title">CTF Admin</h2>
+            <ul class="sidebar-menu">
+                <li><button class="nav-tab active" data-target="tab-users">Registrations</button></li>
+                <li><button class="nav-tab" data-target="tab-challenges">Challenges</button></li>
+                <li><button class="nav-tab" data-target="tab-settings">Settings</button></li>
+                <li><button id="logout-btn" class="nav-tab" style="color: var(--spartan-red);">Logout</button></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Users Tab -->
+            <section id="tab-users" class="dashboard-tab active-tab">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 class="dash-title" style="margin-bottom: 0;">Registered Teams & Individuals</h3>
+                    <div style="display: flex; gap: 15px;">
+                        <button id="refresh-users-btn" class="btn secondary-btn"
+                            style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid white;"><i
+                                class="fas fa-sync-alt"></i> Refresh</button>
+                        <button onclick="window.print()" class="btn secondary-btn"
+                            style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid white;"><i
+                                class="fas fa-print"></i> Print Report</button>
+                        <button id="delete-all-users-btn" class="btn primary-btn"
+                            style="background: var(--spartan-red);">Delete All</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="hide-print">ID</th>
+                                <th class="hide-print">Type</th>
+                                <th>Team Name</th>
+                                <th>Name</th>
+                                <th class="hide-print">Username</th>
+                                <th>WhatsApp</th>
+                                <th>Email</th>
+                                <th class="hide-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Challenges Tab -->
+            <section id="tab-challenges" class="dashboard-tab hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 class="dash-title" style="margin-bottom: 0;">Challenge Management</h3>
+                    <div style="display: flex; gap: 15px;">
+                        <button id="refresh-chals-btn" class="btn secondary-btn"
+                            style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid white;"><i
+                                class="fas fa-sync-alt"></i> Refresh</button>
+                        <button onclick="window.print()" class="btn secondary-btn"
+                            style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid white;"><i
+                                class="fas fa-print"></i> Print Details</button>
+                    </div>
+                </div>
+                <div class="split-view">
+                    <div class="add-challenge-form">
+                        <h4 style="margin-bottom: 15px; color: var(--neon-blue);">Add New Challenge</h4>
+                        <div class="form-group"><input type="text" id="chal-title" placeholder="Title"></div>
+                        <div class="form-group">
+                            <select id="chal-category"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--glass-border); border-radius: 4px; background: rgba(0, 0, 0, 0.4); color: white; font-family: var(--font-body); font-size: 1rem;">
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="OSINT">OSINT</option>
+                                <option value="WEB">WEB</option>
+                                <option value="MISC">MISC</option>
+                                <option value="STEGANOGRAPHY">STEGANOGRAPHY</option>
+                                <option value="CRYPTOGRAPHY">CRYPTOGRAPHY</option>
+                                <option value="REVERSE ENGINEERING">REVERSE ENGINEERING</option>
+                                <option value="FORENSICS">FORENSICS</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><input type="number" id="chal-points" placeholder="Points"></div>
+                        <div class="form-group"><input type="text" id="chal-flag" placeholder="Flag (e.g. UCET{flag})">
+                        </div>
+                        <div class="form-group"><input type="url" id="chal-url"
+                                placeholder="Challenge Link / Instance URL (Optional)"></div>
+                        <div class="form-group" style="margin-top: 10px; margin-bottom: 10px;">
+                            <label style="color: var(--text-dim); font-size: 0.9rem;">Challenge Attachment
+                                (Optional)</label><br>
+                            <input type="file" id="chal-file"
+                                style="margin-top: 5px; color: white; width: 100%; background: #111; padding: 10px; border: 1px solid #333; border-radius: 4px;">
+                        </div>
+                        <div class="form-group"><textarea id="chal-desc" placeholder="Description" rows="4"
+                                style="width:100%; padding:10px; background:#111; color:#fff; border:1px solid #333; font-family: var(--font-body);"></textarea>
+                        </div>
+                        <div id="add-mode-btns">
+                            <button id="add-chal-btn" class="btn primary-btn" style="margin-top:10px;">Create
+                                Challenge</button>
+                        </div>
+                        <div id="edit-mode-btns" class="hidden" style="display: none; margin-top:10px; gap: 10px;">
+                            <input type="hidden" id="edit-chal-id">
+                            <button id="update-chal-btn" class="btn primary-btn"
+                                style="background: var(--primary-green);">Update Challenge</button>
+                            <button id="cancel-edit-btn" class="btn secondary-btn"
+                                style="background: var(--glass-card);">Cancel</button>
+                        </div>
+                        <p id="chal-msg" class="message"></p>
+                    </div>
+
+                    <div class="challenges-list-view">
+                        <h4 style="margin-bottom: 15px; color: var(--mythic-gold);">Current Challenges</h4>
+                        <div id="challenges-list" class="challenges-grid">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="tab-settings" class="dashboard-tab hidden">
+                <h3 class="dash-title">System Settings</h3>
+                <div class="settings-card" style="margin-bottom: 20px;">
+                    <h4 style="color: var(--attention);">CTF State</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Start or Force-Stop the
+                        CTF. Stopping will instantly lock all submissions.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button id="start-ctf-btn" class="btn secondary-btn"
+                            style="background: var(--primary-green); color: black;">Start CTF</button>
+                        <button id="stop-ctf-btn" class="btn primary-btn">Stop CTF</button>
+                    </div>
+                    <p id="ctf-msg" class="message" style="margin-top: 15px;"></p>
+                </div>
+
+                <div class="settings-card" style="margin-bottom: 20px;">
+                    <h4>User Login System</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Enable or disable logging
+                        in for regular users. Registration is not affected.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button id="enable-login-btn" class="btn secondary-btn"
+                            style="background: var(--neon-blue); color: black;">Enable Login</button>
+                        <button id="disable-login-btn" class="btn primary-btn" style="background: #333">Disable
+                            Login</button>
+                    </div>
+                    <p id="settings-msg" class="message" style="margin-top: 15px;"></p>
+                </div>
+
+                <div class="settings-card">
+                    <h4 style="color: var(--neon-blue);">Admin Credentials</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Update the password for the
+                        Admin Portal.</p>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="password" id="new-admin-password" placeholder="New Password"
+                            style="width: 100%; max-width: 400px;">
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button id="change-password-btn" class="btn primary-btn"
+                            style="background: var(--spartan-red);">Update Password</button>
+                    </div>
+                    <p id="password-msg" class="message" style="margin-top: 15px;"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js?v=2"></script>
+</body>
+
+</html>

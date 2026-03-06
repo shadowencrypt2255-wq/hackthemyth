@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hack the Myth CTF - IEEE UCET</title>
+    <meta name="description"
+        content="A Jeopardy style Capture The Flag competition conducted by IEEE, University College of Engineering Thodupuzha.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="ctf-theme-bg"></div>
+    <div id="tsparticles"></div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">IEEE UCET</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="scoreboard.html" class="nav-link">Ranks</a></li>
+                <li id="authNavDesktop" style="display: contents;"></li>
+                <li><a href="#" id="nav-register-btn" class="nav-link highlight-red">Join</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-container container">
+            <div class="hero-content-left">
+                <p class="subtitle">THE ULTIMATE DIGITAL CHALLENGE</p>
+                <div class="title-wrapper">
+                    <h1 class="main-title-solid">HACK THE</h1>
+                    <h1 class="main-title-outline">MYTH</h1>
+                </div>
+                <p class="hero-description">Enter the arena where code meets creativity. A 3-hour intense Capture The
+                    Flag competition organized by IEEE, designed to test the limits of your cybersecurity skills.</p>
+                <div class="action-buttons-left">
+                    <button id="hero-register-btn" class="btn primary-btn">START THE CHALLENGE</button>
+                    <a href="#about" class="btn secondary-btn">LEARN MORE</a>
+                </div>
+            </div>
+            <div class="hero-content-right">
+                <div class="cyber-labyrinth">
+                    <!-- The Minotaur's Core -->
+                    <div class="lab-core"></div>
+                    <!-- The Thread of Ariadne -->
+                    <div class="ariadne-thread"></div>
+                    <!-- Labyrinth Walls -->
+                    <div class="lab-wall wall-1"></div>
+                    <div class="lab-wall wall-2"></div>
+                    <div class="lab-wall wall-3"></div>
+                    <div class="lab-wall wall-4"></div>
+                    <div class="lab-wall wall-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight-blue">About</span> the Battle</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Welcome to <strong>Hack the Myth</strong>, a premier Jeopardy-style Capture the Flag
+                        cybersecurity competition hosted by IEEE SB of University College of Engineering, Mutthom,
+                        Thodupuzha.</p>
+                    <p>Inspired by the epic tales of Ancient Greek Mythology, this CTF
+                        challenges you to conquer the digital labyrinth. You will face challenges ranging
+                        from Web Exploitation, Cryptography, Reverse Engineering, Forensics, and OSINT.</p>
+                    <p>Gather your team, decipher the hidden truths of the gods, and establish your dominance
+                        in the realm of information security.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h3>3+</h3>
+                        <p>Hours of Hacking</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>5+</h3>
+                        <p>Categories</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Team</h3>
+                        <p>Max 2 Members</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="section alt-section">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight-red">Rules</span> of Engagement</h2>
+            <div class="rules-container">
+                <div class="rule-card">
+                    <div class="rule-icon">01</div>
+                    <div class="rule-content">
+                        <h3>No Infrastructure Attacks</h3>
+                        <p>Attacking the competition infrastructure, servers, or any systems outside the designated
+                            scope is strictly prohibited and will result in instant disqualification.</p>
+                    </div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">02</div>
+                    <div class="rule-content">
+                        <h3>No Flag Sharing</h3>
+                        <p>Sharing flags or solutions with other teams defeats the purpose of the competition.
+                            Collaboration is allowed only within your registered team.</p>
+                    </div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">03</div>
+                    <div class="rule-content">
+                        <h3>Flag Format</h3>
+                        <p>Unless specified otherwise, all flags will follow the format:
+                            <code>mythCTF{something_here}</code>. Submit the entire string including the wrapper.
+                        </p>
+                    </div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">04</div>
+                    <div class="rule-content">
+                        <h3>Fair Play</h3>
+                        <p>Do not attempt to brute-force the flag submission platform. Be respectful to fellow
+                            participants and the organizing committee.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration & Login Modal -->
+    <div id="registration-modal" class="modal">
+        <div class="modal-content mythic-border">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-title">Registration</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button id="tab-register" class="tab-btn active">Register</button>
+                    <button id="tab-login" class="tab-btn">Login</button>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="form-register" class="auth-form">
+                    <div class="form-group config-radios">
+                        <label><input type="radio" name="reg-type" value="individual" checked> Individual</label>
+                        <label><input type="radio" name="reg-type" value="team"> Team (2 Members)</label>
+                    </div>
+
+                    <div id="team-name-group" class="form-group hidden">
+                        <input type="text" id="reg-team-name" placeholder="Team Name">
+                    </div>
+
+                    <div class="member-fields" id="member1-fields">
+                        <h4 class="member-heading hidden">Member 1</h4>
+                        <div class="form-group"><input type="text" id="reg-name-1" placeholder="Full Name" required
+                                autocomplete="name">
+                        </div>
+                        <div class="form-group"><input type="text" id="reg-user-1" placeholder="Username" required
+                                autocomplete="username">
+                        </div>
+                        <div class="form-group"><input type="text" id="reg-whatsapp-1" placeholder="WhatsApp Number"
+                                required autocomplete="tel"></div>
+                        <div class="form-group"><input type="email" id="reg-email-1"
+                                placeholder="Email (Gmail preferred)" required autocomplete="email"></div>
+                        <div class="form-group"><input type="password" id="reg-pass-1" placeholder="Password" required
+                                autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div class="member-fields hidden" id="member2-fields">
+                        <h4 class="member-heading">Member 2</h4>
+                        <div class="form-group"><input type="text" id="reg-name-2" placeholder="Full Name"></div>
+                        <div class="form-group"><input type="text" id="reg-user-2" placeholder="Username"></div>
+                        <div class="form-group"><input type="text" id="reg-whatsapp-2" placeholder="WhatsApp Number">
+                        </div>
+                        <div class="form-group"><input type="email" id="reg-email-2" placeholder="Email"></div>
+                        <div class="form-group"><input type="password" id="reg-pass-2" placeholder="Password"></div>
+                    </div>
+
+                    <p id="reg-message" class="message"></p>
+                    <button type="submit" class="btn primary-btn submit-btn">Submit Registration</button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="form-login" class="auth-form hidden">
+                    <div id="login-status-banner" class="status-banner">Checking login status...</div>
+                    <div class="form-group"><input type="text" id="login-user" placeholder="Username" required
+                            autocomplete="username"></div>
+                    <div class="form-group"><input type="password" id="login-pass" placeholder="Password" required
+                            autocomplete="current-password">
+                    </div>
+
+                    <p id="login-message" class="message"></p>
+                    <button type="submit" id="login-btn" class="btn primary-btn submit-btn" disabled>Login</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment section removed as separate step -->
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Hack the Myth</div>
+            <p>Conducted by IEEE Student Branch - University College of Engineering Thodupuzha</p>
+            <div class="socials">
+                <a href="https://www.instagram.com/uce.sb.ieee/" target="_blank">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 UCET IEEE SB. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js?v=3"></script>
+
+    <script>
+        // Check Auth Status for Nav
+        const authNav = document.getElementById('authNavDesktop');
+        const currentUserStr = localStorage.getItem('currentUser');
+
+        async function updateNavLogin() {
+            const joinBtn = document.getElementById('nav-register-btn');
+            if (currentUserStr) {
+                const user = JSON.parse(currentUserStr);
+                const displayName = user.type === 'team' ? (user.team_name || user.username || 'Team') : (user.username || 'Hacker');
+                authNav.innerHTML = `
+                    <li style="display: flex; align-items: center; margin-right: 15px;">
+                        <img src="images/avatar.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid var(--mythic-gold); margin-right: 10px; object-fit: cover;">
+                        <span style="color: var(--text-white); font-family: 'Outfit', sans-serif; font-weight: 600;">${displayName}</span>
+                    </li>
+                    <li><a href="challenges.html" class="nav-link" style="color: var(--spartan-red);">Arena</a></li>
+                    <li><a href="#" id="nav-logout-btn" class="nav-link">Logout</a></li>`;
+
+                if (joinBtn) joinBtn.style.display = 'none';
+
+                document.getElementById('nav-logout-btn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                });
+            } else {
+                if (joinBtn) joinBtn.style.display = 'block';
+                try {
+                    const response = await fetch('/api/status');
+                    if (response.ok) {
+                        const status = await response.json();
+                        if (status.login_enabled) {
+                            authNav.innerHTML = `
+                                <li><a href="login.html" class="nav-link">Login</a></li>`;
+                        } else {
+                            authNav.innerHTML = `
+                                <li><a href="#" class="nav-link" style="opacity: 0.5; cursor: not-allowed;" title="Login Presently Disabled">Locked</a></li>`;
+                        }
+                    }
+                } catch (e) {
+                    console.error("Auth status sync error", e);
+                }
+            }
+        }
+        updateNavLogin();
+    </script>
+</body>
+
+</html>

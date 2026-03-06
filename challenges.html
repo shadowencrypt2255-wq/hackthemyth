@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges | Hack the Myth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 100px 5% 50px;
+            text-align: center;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5% 100px;
+        }
+
+        .challenge-card {
+            background: rgba(11, 15, 25, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--spartan-red);
+            box-shadow: 0 10px 30px rgba(179, 0, 27, 0.15);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .challenge-points {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: rgba(255, 204, 0, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .challenge-cat {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        .challenge-title {
+            font-size: 1.4rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
+
+        .challenge-desc {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .flag-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .flag-input {
+            flex-grow: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .flag-input:focus {
+            outline: none;
+            border-color: var(--spartan-red);
+        }
+
+        .btn-submit {
+            background: var(--spartan-red);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #d4001f;
+        }
+
+        .solved-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(39, 201, 63, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            border: 2px solid #27c93f;
+            border-radius: 8px;
+        }
+
+        .solved-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .solved-text {
+            color: #27c93f;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transform: rotate(-15deg);
+            text-shadow: 0 0 15px rgba(39, 201, 63, 0.5);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 4px;
+            color: white;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease-out;
+            font-weight: bold;
+        }
+
+        .notification.success {
+            background-color: rgba(39, 201, 63, 0.9);
+            border-left: 5px solid #1fa031;
+        }
+
+        .notification.error {
+            background-color: rgba(179, 0, 27, 0.9);
+            border-left: 5px solid #800013;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* JEOPARDY STYLES */
+        .jeopardy-board {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 5% 100px;
+            overflow-x: auto;
+        }
+
+        .category-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-width: 200px;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .category-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--mythic-gold);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            border-bottom: 2px solid var(--mythic-gold);
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        .category-tiles {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .challenge-tile {
+            background: rgba(11, 15, 25, 0.8);
+            border: 2px solid var(--glass-border);
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .challenge-tile:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+            background: rgba(20, 30, 50, 0.9);
+        }
+
+        .tile-points {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .challenge-tile .solved-text {
+            font-size: 1rem;
+        }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-content {
+            background: #0b0f19;
+            border: 2px solid var(--spartan-red);
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(179, 0, 27, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: var(--text-dim);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-close:hover {
+            color: white;
+            text-shadow: 0 0 10px white;
+        }
+    </style>
+</head>
+
+<body class="ctf-theme">
+    <div class="ctf-theme-bg"></div>
+    <div id="tsparticles"></div>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">IEEE UCET</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="challenges.html" class="nav-link active">Arena</a></li>
+                <li><a href="scoreboard.html" class="nav-link">Ranks</a></li>
+                <li id="authNavProfile" style="display: contents;"></li>
+                <li><a href="#" id="logoutBtn" class="nav-link highlight-red">Exit</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="notification" class="notification"></div>
+
+    <main>
+        <div class="page-header">
+            <h1 class="main-title" style="font-size: 3rem; letter-spacing: 4px;">THE <span>ARENA</span></h1>
+            <p>Welcome, hacker. The systems are vulnerable. Extract the flags format: mythCTF{text}.</p>
+        </div>
+
+        <div class="jeopardy-board" id="jeopardyBoard">
+            <div style="width: 100%; text-align: center; color: var(--text-dim); padding-top: 50px;">
+                Loading challenges from the mainframe...
+            </div>
+        </div>
+    </main>
+
+    <!-- Jeopardy Challenge Modal -->
+    <div id="challengeModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle" class="challenge-title"></h2>
+            <div class="challenge-cat" id="modalCat"></div>
+            <div class="challenge-points" id="modalPoints" style="display:inline-block; margin-bottom:15px;"></div>
+
+            <div class="challenge-desc" id="modalDesc"></div>
+            <div id="modalAttachment" style="margin-bottom: 25px;"></div>
+
+            <!-- form container -->
+            <div id="modalFormContainer">
+                <form id="modalForm" onsubmit="submitFlag(event)" class="flag-input-group">
+                    <input type="text" id="modalFlagInput" class="flag-input" placeholder="mythCTF{...}" required>
+                    <button type="submit" id="modalSubmitBtn" class="btn-submit">SUBMIT</button>
+                </form>
+                <div id="modalSolvedMsg" class="hidden"
+                    style="color:#27c93f; font-size: 1.2rem; font-weight:bold; margin-top:10px; text-align: center; border: 1px solid #27c93f; padding: 10px; background: rgba(39, 201, 63, 0.1); border-radius: 4px;">
+                    ALREADY HACKED!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check Auth
+        const currentUserStr = localStorage.getItem('currentUser');
+        if (!currentUserStr) {
+            window.location.href = 'login.html';
+        }
+        const currentUser = JSON.parse(currentUserStr);
+
+        const displayName = currentUser.type === 'team' ? (currentUser.team_name || currentUser.username || 'Team') : (currentUser.username || 'Hacker');
+        document.getElementById('authNavProfile').innerHTML = `
+            <li class="nav-profile-mobile-fix" style="display: flex; align-items: center; margin-right: 15px;">
+                <img src="images/avatar.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid var(--mythic-gold); margin-right: 10px; object-fit: cover;">
+                <span style="color: var(--text-white); font-family: 'Outfit', sans-serif; font-weight: 600;">${displayName}</span>
+            </li>
+        `;
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        });
+
+        // Notifications
+        function showNotification(msg, type) {
+            const el = document.getElementById('notification');
+            el.className = `notification ${type} show`;
+            el.innerText = msg;
+            setTimeout(() => {
+                el.className = 'notification';
+            }, 3000);
+        }
+
+        window.challengeData = {};
+        let currentChallengeId = null;
+
+        // Fetch & Render Challenges
+        async function fetchChallenges() {
+            try {
+                // Fetch challenges and user solved status in parallel
+                const [ch_res, sub_res] = await Promise.all([
+                    fetch('/api/challenges'),
+                    fetch(`/api/submissions?username=${currentUser.username}`)
+                ]);
+
+                if (!ch_res.ok) throw new Error("Failed to load challenges");
+
+                const data = await ch_res.json();
+                const solvedData = sub_res.ok ? await sub_res.json() : { solved: [] };
+                const solvedIds = new Set(solvedData.solved || []);
+
+                const board = document.getElementById('jeopardyBoard');
+                board.innerHTML = '';
+
+                if (data.challenges.length === 0) {
+                    board.innerHTML = '<div style="width: 100%; text-align: center; color: var(--text-dim); padding-top: 50px;">No challenges uploaded by admin yet.</div>';
+                    return;
+                }
+
+                // Group by category
+                const categories = {};
+                data.challenges.forEach(ch => {
+                    if (!categories[ch.category]) categories[ch.category] = [];
+                    categories[ch.category].push(ch);
+                });
+
+                // Sort categories alphabetically
+                const categoryNames = Object.keys(categories).sort();
+
+                let boardHTML = '';
+                categoryNames.forEach(cat => {
+                    // Sort challenges within category by points
+                    const chals = categories[cat].sort((a, b) => a.points - b.points);
+
+                    let colHTML = `<div class="category-col">
+                        <h3 class="category-title">${cat}</h3>
+                        <div class="category-tiles">`;
+
+                    chals.forEach(ch => {
+                        window.challengeData[ch.id] = ch;
+                        const isSolved = solvedIds.has(ch.id);
+
+                        colHTML += `
+                            <div class="challenge-tile" id="tile-${ch.id}" onclick="openModal(${ch.id})">
+                                <div class="solved-overlay ${isSolved ? 'active' : ''}" id="solved-${ch.id}">
+                                    <div class="solved-text" style="font-size:1.2rem;">HACKED</div>
+                                </div>
+                                <div class="tile-points">${ch.points}</div>
+                            </div>
+                        `;
+                    });
+
+                    colHTML += `</div></div>`;
+                    boardHTML += colHTML;
+                });
+
+                board.innerHTML = boardHTML;
+
+            } catch (err) {
+                document.getElementById('jeopardyBoard').innerHTML = `<div style="width: 100%; text-align: center; color: #ff4d4d; padding-top: 50px;">Error loading challenges: ${err.message}. Admin might be restarting systems.</div>`;
+            }
+        }
+
+        window.openModal = function (id) {
+            const ch = window.challengeData[id];
+            currentChallengeId = id;
+
+            document.getElementById('modalTitle').innerText = ch.title;
+            document.getElementById('modalCat').innerText = ch.category;
+            document.getElementById('modalPoints').innerText = `${ch.points} pts`;
+            document.getElementById('modalDesc').innerHTML = ch.description || 'No description provided.';
+
+            const attDiv = document.getElementById('modalAttachment');
+            let attHtml = '';
+            if (ch.file_url) {
+                attHtml += `<div style="margin-top: 15px; margin-bottom: 10px;"><a href="${ch.file_url}" target="_blank" class="btn" style="padding: 5px 10px; font-size: 0.85rem; background: rgba(0, 191, 255, 0.1); border: 1px solid #00bfff; color: #00bfff; text-decoration: none; display: inline-block; border-radius: 4px;"><i class="fas fa-download"></i> Download Attachment</a></div>`;
+            }
+            if (ch.link_url) {
+                attHtml += `<div style="margin-top: 5px;"><a href="${ch.link_url}" target="_blank" class="btn" style="padding: 5px 10px; font-size: 0.85rem; background: rgba(179, 0, 27, 0.1); border: 1px solid var(--spartan-red); color: var(--spartan-red); text-decoration: none; display: inline-block; border-radius: 4px;"><i class="fas fa-external-link-alt"></i> Open Instance Link</a></div>`;
+            }
+            attDiv.innerHTML = attHtml;
+
+            // Query the solved overlay on the tile to see if it's already solved
+            const solvedOverlay = document.getElementById(`solved-${id}`);
+            const isSolved = solvedOverlay && solvedOverlay.classList.contains('active');
+
+            const form = document.getElementById('modalForm');
+            const msg = document.getElementById('modalSolvedMsg');
+
+            if (isSolved) {
+                form.style.display = 'none';
+                msg.classList.remove('hidden');
+            } else {
+                form.style.display = 'flex';
+                msg.classList.add('hidden');
+                document.getElementById('modalFlagInput').value = '';
+            }
+
+            document.getElementById('challengeModal').classList.remove('hidden');
+        };
+
+        window.closeModal = function () {
+            document.getElementById('challengeModal').classList.add('hidden');
+            currentChallengeId = null;
+        };
+
+        async function submitFlag(e) {
+            e.preventDefault();
+            if (!currentChallengeId) return;
+
+            const form = e.target;
+            const input = document.getElementById('modalFlagInput');
+            const submitBtn = document.getElementById('modalSubmitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '...';
+
+            const payload = {
+                username: currentUser.username,
+                challenge_id: currentChallengeId,
+                flag: input.value
+            };
+
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.correct) {
+                    showNotification(result.message, 'success');
+                    // Activate solved overlay on the tile
+                    document.getElementById(`solved-${currentChallengeId}`).classList.add('active');
+                    // Update Modal State
+                    document.getElementById('modalForm').style.display = 'none';
+                    document.getElementById('modalSolvedMsg').classList.remove('hidden');
+                } else {
+                    showNotification(result.error || result.message || "Incorrect flag", 'error');
+                }
+            } catch (err) {
+                showNotification("Network error. Try again.", 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'SUBMIT';
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('challengeModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+
+        // Init
+        fetchChallenges();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>

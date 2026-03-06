@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Portal - Hack the Myth CTF</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .payment-portal-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: var(--bg-darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-portal-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center, rgba(179, 0, 27, 0.1) 0%, transparent 70%);
+            z-index: 0;
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 2;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .portal-icon {
+            font-size: 5rem;
+            color: var(--mythic-gold);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .portal-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .portal-title span {
+            color: var(--spartan-red);
+        }
+
+        .portal-tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .payment-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--spartan-red) 0%, #800000 100%);
+            color: #fff;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-family: var(--font-heading);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(179, 0, 27, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(179, 0, 27, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .payment-btn i {
+            transition: transform 0.3s;
+        }
+
+        .payment-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            display: inline-block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+        }
+
+        .greek-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/greek-vase.png');
+            opacity: 0.05;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-portal-wrapper">
+        <div class="greek-pattern"></div>
+        <div class="portal-card">
+            <div class="portal-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+            <h1 class="portal-title">The <span>Sacrifice</span></h1>
+            <p class="portal-tagline">To enter the digital labyrinth of the gods, you must first secure your passage.</p>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0WfTgeTpTGgxUY41KPipGFC2TAGCOJarIAy4H1hRoriKjWA/viewform?usp=publish-editor" 
+               target="_blank" 
+               class="payment-btn">
+                PROCEED TO FORM <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <br>
+            <a href="index.html" class="back-btn">← Return to Temple</a>
+        </div>
+    </div>
+</body>
+
+</html>

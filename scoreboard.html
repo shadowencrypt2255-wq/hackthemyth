@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoreboard | Hack the Myth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 100px 5% 50px;
+            text-align: center;
+        }
+
+        .leaderboard-container {
+            max-width: 900px;
+            margin: 0 auto 100px;
+            background: rgba(11, 15, 25, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            align-items: center;
+        }
+
+        .leaderboard-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+            transform: scale(1.01);
+            border-color: rgba(179, 0, 27, 0.3);
+            box-shadow: 0 0 15px rgba(179, 0, 27, 0.1);
+        }
+
+        .leaderboard-row:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dim);
+        }
+
+        .rank-1 .rank {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .rank-2 .rank {
+            color: #C0C0C0;
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .rank-3 .rank {
+            color: #CD7F32;
+            text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+        }
+
+        .team-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-badge {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            background: var(--spartan-red);
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .points {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--spartan-red);
+            text-align: right;
+            text-shadow: 0 0 10px rgba(179, 0, 27, 0.4);
+        }
+
+        .leaderboard-empty {
+            padding: 50px;
+            text-align: center;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        .chart-container {
+            max-width: 900px;
+            margin: 40px auto 20px;
+            background: rgba(11, 15, 25, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="ctf-theme">
+    <div class="ctf-theme-bg"></div>
+    <div id="tsparticles"></div>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-container container">
+            <a href="index.html" class="logo">IEEE UCET</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="challenges.html" class="nav-link">Arena</a></li>
+                <li><a href="scoreboard.html" class="nav-link active">Ranks</a></li>
+                <li id="authNavProfile" style="display: contents;"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <h1 class="main-title" style="font-size: 3rem; letter-spacing: 4px;">HALL OF <span>FLAME</span></h1>
+            <p>The elite warriors holding their ground on Mount Olympus.</p>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="scoreChart"></canvas>
+        </div>
+
+        <div class="leaderboard-container" id="leaderboardBox">
+            <div class="leaderboard-header">
+                <span class="rank">Rank</span>
+                <span class="team-name">Competitor / Team</span>
+                <span class="points">Points</span>
+            </div>
+            <div id="leaderboardContent">
+                <div class="leaderboard-empty">Fetching celestial rankings...</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check Auth Status
+        const authNav = document.getElementById('authNavProfile');
+        const currentUserStr = localStorage.getItem('currentUser');
+
+        if (currentUserStr) {
+            const currentUser = JSON.parse(currentUserStr);
+            const displayName = currentUser.type === 'team' ? (currentUser.team_name || currentUser.username || 'Team') : (currentUser.username || 'Hacker');
+            authNav.innerHTML = `
+                <li class="nav-profile-mobile-fix" style="display: flex; align-items: center; margin-right: 15px;">
+                    <img src="images/avatar.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid var(--mythic-gold); margin-right: 10px; object-fit: cover;">
+                    <span style="color: var(--text-white); font-family: 'Outfit', sans-serif; font-weight: 600;">${displayName}</span>
+                </li>
+                <li><a href="#" id="logoutBtn" class="nav-link highlight-red">Exit</a></li>`;
+
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        } else {
+            authNav.innerHTML = `<li><a href="login.html" class="nav-link highlight-red">Login</a></li>`;
+        }
+
+        // Initialize Chart
+        let scoreChart;
+        function initChart(labels, data) {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            scoreChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Points Scored',
+                        data: data,
+                        backgroundColor: 'rgba(179, 0, 27, 0.6)',
+                        borderColor: 'rgba(179, 0, 27, 1)',
+                        borderWidth: 2,
+                        borderRadius: 5,
+                        hoverBackgroundColor: 'rgba(179, 0, 27, 0.8)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#94A3B8'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#94A3B8'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fetch Scoreboard Data
+        async function fetchScoreboard() {
+            try {
+                const response = await fetch('/api/scoreboard');
+                if (!response.ok) throw new Error("Rankings unavailable");
+
+                const data = await response.json();
+                const contentbox = document.getElementById('leaderboardContent');
+                contentbox.innerHTML = '';
+
+                if (data.scoreboard.length === 0) {
+                    contentbox.innerHTML = '<div class="leaderboard-empty">No competitors have entered the arena yet.</div>';
+                    return;
+                }
+
+                // Prepare Chart Data
+                const labels = [];
+                const scores = [];
+
+                data.scoreboard.forEach((player, index) => {
+                    const rankClass = index < 3 ? `rank-${index + 1}` : '';
+                    const rankNum = index + 1;
+
+                    const displayName = player.type === 'team' ? (player.team_name || player.username || 'Unknown') : (player.username || 'Unknown');
+                    const nameDisplay = player.type === 'team'
+                        ? `${player.team_name || 'Unknown'} <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 400; margin-left: 5px;">(@${player.username})</span> <span class="team-badge">TEAM</span>`
+                        : `${player.username || 'Unknown'} <span class="team-badge" style="background: #333">SOLO</span>`;
+
+                    labels.push(displayName);
+                    scores.push(player.score);
+
+                    const html = `
+                        <div class="leaderboard-row ${rankClass}">
+                            <span class="rank">#${rankNum}</span>
+                            <span class="team-name">${nameDisplay}</span>
+                            <span class="points">${player.score}</span>
+                        </div>
+                    `;
+                    contentbox.innerHTML += html;
+                });
+
+                // Update or Init Chart
+                if (scoreChart) {
+                    scoreChart.data.labels = labels;
+                    scoreChart.data.datasets[0].data = scores;
+                    scoreChart.update();
+                } else {
+                    initChart(labels, scores);
+                }
+
+            } catch (err) {
+                document.getElementById('leaderboardContent').innerHTML = `<div class="leaderboard-empty" style="color:#ff4d4d">Error loading scoreboard: ${err.message}. Admin might be restarting systems.</div>`;
+            }
+        }
+
+        // Init
+        fetchScoreboard();
+
+        // Auto-refresh scoreboard every 10 seconds for more "live" feeling
+        setInterval(fetchScoreboard, 10000);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>
